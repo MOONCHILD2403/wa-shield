@@ -1,0 +1,71 @@
+/* WA Privacy Shield - Content Styles */
+
+/* 1. Hide Mode (Whitelist Only): completely hide non-whitelisted rows and compact whitelisted chats */
+html.wa-shield-active.wa-hide-mode #pane-side [role="listitem"][data-wa-whitelisted="false"],
+html.wa-shield-active.wa-hide-mode #pane-side [role="row"][data-wa-whitelisted="false"],
+body.wa-shield-active.wa-hide-mode #pane-side [role="listitem"][data-wa-whitelisted="false"],
+body.wa-shield-active.wa-hide-mode #pane-side [role="row"][data-wa-whitelisted="false"] {
+  display: none !important;
+}
+
+/* Override WhatsApp Web virtual positioning / transform translateY on whitelisted chat rows so they stack cleanly from top with zero gaps */
+html.wa-shield-active.wa-hide-mode #pane-side [role="listitem"][data-wa-whitelisted="true"],
+html.wa-shield-active.wa-hide-mode #pane-side [role="row"][data-wa-whitelisted="true"],
+body.wa-shield-active.wa-hide-mode #pane-side [role="listitem"][data-wa-whitelisted="true"],
+body.wa-shield-active.wa-hide-mode #pane-side [role="row"][data-wa-whitelisted="true"] {
+  position: static !important;
+  transform: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Also ensure container holding chat items uses a clean block/flex layout when hide mode is active if applicable */
+html.wa-shield-active.wa-hide-mode #pane-side div[style*="height:"],
+body.wa-shield-active.wa-hide-mode #pane-side div[style*="height:"] {
+  height: auto !important;
+  min-height: auto !important;
+}
+
+/* 2. Blacklist Mode: hide or blur blacklisted chat rows in sidebar */
+html.wa-shield-active.wa-blacklist-mode #pane-side [role="listitem"][data-wa-blacklisted="true"],
+html.wa-shield-active.wa-blacklist-mode #pane-side [role="row"][data-wa-blacklisted="true"],
+body.wa-shield-active.wa-blacklist-mode #pane-side [role="listitem"][data-wa-blacklisted="true"],
+body.wa-shield-active.wa-blacklist-mode #pane-side [role="row"][data-wa-blacklisted="true"] {
+  display: none !important;
+}
+
+/* 3. Blur Mode: blur sensitive elements smoothly, including quoted reply boxes and message containers */
+html.wa-shield-active.wa-blur-mode .wa-privacy-blur-msg,
+html.wa-shield-active.wa-blur-mode .wa-privacy-blur-contact,
+html.wa-shield-active.wa-blur-mode .wa-privacy-blur-media,
+html.wa-shield-active.wa-blur-mode [data-testid="quoted-message"],
+html.wa-shield-active.wa-blur-mode div[class*="quoted"],
+body.wa-shield-active.wa-blur-mode .wa-privacy-blur-msg,
+body.wa-shield-active.wa-blur-mode .wa-privacy-blur-contact,
+body.wa-shield-active.wa-blur-mode .wa-privacy-blur-media,
+body.wa-shield-active.wa-blur-mode [data-testid="quoted-message"],
+body.wa-shield-active.wa-blur-mode div[class*="quoted"] {
+  filter: blur(8px) !important;
+  transition: filter 0.15s ease !important;
+  user-select: none !important;
+}
+
+/* Also blur blacklisted chat rows if blur mode is on and hide blacklist is off */
+html.wa-shield-active.wa-blur-mode:not(.wa-blacklist-mode) #pane-side [role="listitem"][data-wa-blacklisted="true"],
+body.wa-shield-active.wa-blur-mode:not(.wa-blacklist-mode) #pane-side [role="listitem"][data-wa-blacklisted="true"] {
+  filter: blur(6px) !important;
+}
+
+/* 4. Hover to Reveal: temporarily unblur on hover when blur mode and hover reveal are active */
+html.wa-shield-active.wa-blur-mode.wa-hover-reveal .wa-privacy-blur-msg:hover,
+html.wa-shield-active.wa-blur-mode.wa-hover-reveal .wa-privacy-blur-contact:hover,
+html.wa-shield-active.wa-blur-mode.wa-hover-reveal .wa-privacy-blur-media:hover,
+html.wa-shield-active.wa-blur-mode.wa-hover-reveal [data-testid="quoted-message"]:hover,
+html.wa-shield-active.wa-blur-mode.wa-hover-reveal div[class*="quoted"]:hover,
+body.wa-shield-active.wa-blur-mode.wa-hover-reveal .wa-privacy-blur-msg:hover,
+body.wa-shield-active.wa-blur-mode.wa-hover-reveal .wa-privacy-blur-contact:hover,
+body.wa-shield-active.wa-blur-mode.wa-hover-reveal .wa-privacy-blur-media:hover,
+body.wa-shield-active.wa-blur-mode.wa-hover-reveal [data-testid="quoted-message"]:hover,
+body.wa-shield-active.wa-blur-mode.wa-hover-reveal div[class*="quoted"]:hover {
+  filter: none !important;
+}

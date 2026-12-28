@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "WA Privacy Shield",
+  "version": "1.0.0",
+  "description": "Hides and blurs sensitive WhatsApp Web content instantly with panic mode and whitelist support.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "css": ["styles/privacy.css"],
+      "js": ["scripts/content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-panic": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
+      },
+      "description": "Toggle WA Privacy Shield Panic Mode"
+    }
+  }
+}

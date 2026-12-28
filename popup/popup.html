@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WA Privacy Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-area">
+        <span class="shield-icon">🛡️</span>
+        <h1>WA Privacy Shield</h1>
+      </div>
+      <div id="statusBanner" class="status-badge">
+        <span class="dot"></span>
+        <span id="statusText">OFF</span>
+      </div>
+    </header>
+
+    <!-- Master Shield Toggle -->
+    <section class="section main-toggle-section">
+      <div class="toggle-row large">
+        <div>
+          <span class="label-title">Master Shield</span>
+          <span class="label-desc">Master switch for all privacy features</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="shieldActive">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Submenu 1: Modes -->
+    <details class="accordion-section" open>
+      <summary class="accordion-header">
+        <span>Modes & Filters</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="accordion-content">
+        <div class="toggle-row">
+          <div>
+            <span class="label-title">Blur Mode</span>
+            <span class="label-desc">Blur sensitive items</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="blurMode" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <span class="label-title">Hide Mode (Whitelist)</span>
+            <span class="label-desc">Show whitelisted chats only</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="hideNonWhitelisted">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <span class="label-title">Blacklist Mode</span>
+            <span class="label-desc">Hide/blur blacklisted chats</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="blacklistMode">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <span class="label-title">Hover to Reveal</span>
+            <span class="label-desc">Temporarily unblur on hover</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="hoverReveal" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <!-- Submenu 2: Lists (Whitelist & Blacklist) -->
+    <details class="accordion-section">
+      <summary class="accordion-header">
+        <span>Manage Lists</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="accordion-content">
+        <!-- Whitelist Subsection -->
+        <div class="list-container">
+          <div class="list-subhead">
+            <span>Whitelist</span>
+            <span id="whitelistCount" class="count-badge">0</span>
+          </div>
+          <span class="label-desc">Case-insensitive substring match</span>
+          <div class="whitelist-box">
+            <div class="input-group">
+              <input type="text" id="whitelistInput" placeholder="Add whitelisted chat...">
+              <button id="addWhitelistBtn">Add</button>
+            </div>
+            <ul id="whitelistTags" class="tags-list"></ul>
+          </div>
+        </div>
+
+        <!-- Blacklist Subsection -->
+        <div class="list-container" style="margin-top: 12px;">
+          <div class="list-subhead">
+            <span>Blacklist</span>
+            <span id="blacklistCount" class="count-badge">0</span>
+          </div>
+          <span class="label-desc">Case-insensitive substring match</span>
+          <div class="whitelist-box">
+            <div class="input-group">
+              <input type="text" id="blacklistInput" placeholder="Add blacklisted chat...">
+              <button id="addblacklistBtn">Add</button>
+            </div>
+            <ul id="blacklistTags" class="tags-list"></ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Submenu 3: Granular Blur Targets -->
+    <details class="accordion-section">
+      <summary class="accordion-header">
+        <span>Blur Targets</span>
+        <span class="chevron">▼</span>
+      </summary>
+      <div class="accordion-content">
+        <div class="toggle-row">
+          <span class="label-title">Messages & Previews</span>
+          <label class="switch">
+            <input type="checkbox" id="blurMessages" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span class="label-title">Names & Photos</span>
+          <label class="switch">
+            <input type="checkbox" id="blurContacts" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span class="label-title">Media & Stickers</span>
+          <label class="switch">
+            <input type="checkbox" id="blurMedia" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <span>Shortcut: <strong>Alt+Shift+H</strong></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
